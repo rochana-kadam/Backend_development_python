@@ -12,8 +12,6 @@ connection=mysql.connector.connect(
     database="practise"
 )
 
-cursor=connection.cursor()
-
 @app.get("/")
 def greet():
     return{"welcome student"}
@@ -24,8 +22,10 @@ class Student(BaseModel):
     email:EmailStr
 
 
-@app.post("/student")
-def greet_student(s:Student):
+@app.post("/insert-student")
+def insert_student(s:Student):
+
+    cursor=connection.cursor()
 
     query="""INSERT INTO Students (name,college,email) VALUES (%s,%s,%s)"""
     values=(s.name,s.college,s.email)
@@ -34,4 +34,14 @@ def greet_student(s:Student):
     connection.commit()
 
     return {"message": "Data inserted successfully"}
-    
+
+@app.get("/display-students")
+def display_students():
+
+    cursor=connection.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM Students")
+    students=cursor.fetchall()
+    cursor.close()
+
+    return students
+
