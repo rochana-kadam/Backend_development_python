@@ -85,3 +85,9 @@ def add_student(student:Student):
 
     students[new_id]=student.model_dump()
     return{"message":"new data added succesfully"}
+
+# HTTP status code
+# ! 200 -> successful OK
+# ! 201 -> record add CREATED
+# ! 404 -> NOT FOUND
+# ! 500 -> INTERNAL SERVER ERROR
