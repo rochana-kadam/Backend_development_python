@@ -45,3 +45,14 @@ def display_students():
 
     return students
 
+@app.get("/display-one-student/{student_id}")
+def display_one_student(student_id:int):
+
+    cursor=connection.cursor(dictionary=True)
+    cursor.execute("select * from students where id=%s",(student_id,))
+    student=cursor.fetchone()
+    cursor.close()
+
+    if student is None:
+        return {"error": "Student not found"}
+    return student
